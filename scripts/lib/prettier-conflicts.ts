@@ -9,7 +9,7 @@
 
 import { join } from "node:path";
 // noinspection NpmUsedModulesInstalled
-import type { ESLint, Linter } from "eslint";
+import type { ESLint } from "eslint";
 
 /** One representative path per `eslint.config.js` zone. */
 export interface PrettierConflictTarget {
@@ -57,7 +57,9 @@ export function isRuleEnabled(value: unknown): boolean {
 export async function findUnresolvedTargets(eslint: ESLint): Promise<string[]> {
   const unresolved: string[] = [];
   for (const { path, zone } of PRETTIER_CONFLICT_TARGETS) {
-    const config: Linter.Config | undefined = await eslint.calculateConfigForFile(path);
+    // The return type is inferred: ESLint 10.16 narrowed it to CalculatedConfig,
+    // whose `language` is an object rather than the string Linter.Config expects.
+    const config = await eslint.calculateConfigForFile(path);
     if (config === undefined || !Object.values(config.rules ?? {}).some(isRuleEnabled)) {
       unresolved.push(`${path} (${zone})`);
     }
