@@ -90,6 +90,7 @@ const applyStepOne = (target) => {
   copyFileSync(join(target, "README.template.md"), join(target, "README.md"));
   writeFileSync(join(target, "CHANGELOG.md"), MARKER + "\n");
   rmSync(join(target, "docs", "kickoff.md"), { force: true });
+  rmSync(join(target, "docs", "sources.md"), { force: true });
   rmSync(join(target, "docs", "audit-recommendations.md"), { force: true });
   renameSync(join(target, ".idea", "webstorm-config.iml"), join(target, ".idea", "my-project.iml"));
   const modules = join(target, ".idea", "modules.xml");

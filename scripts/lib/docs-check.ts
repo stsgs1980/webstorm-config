@@ -35,7 +35,12 @@ const PATH_PREFIXES = [
  * docs/webstorm.md, but a fork must not fail the docs gate because the paths
  * are gone: the removal is the instruction, not a broken link.
  */
-const TEMPLATE_ONLY_PATHS = new Set([".idea/webstorm-config.iml", "docs/audit-recommendations.md", "docs/kickoff.md"]);
+const TEMPLATE_ONLY_PATHS = new Set([
+  ".idea/webstorm-config.iml",
+  "docs/audit-recommendations.md",
+  "docs/kickoff.md",
+  "docs/sources.md",
+]);
 
 /** `npm run <name>` references inside docs; digits occur in names like test:e2e. */
 const SCRIPT_PATTERN = /npm run ([a-z0-9:.-]+)/g;
