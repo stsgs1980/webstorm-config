@@ -7,8 +7,10 @@
  * - `generated/ide-reference/` is fresh, that is byte-identical to what the
  *   generator would build from `.idea/` right now (run
  *   `npm run gen:ide-reference` after every edit of `.idea/`);
- * - the named schemes in `%APPDATA%/JetBrains/WebStorm<version>/` are byte
- *   identical to the generated reference;
+ * - the named schemes in `%APPDATA%/JetBrains/WebStorm<version>/` keep every
+ *   option from the generated reference with the same value. The IDE is free
+ *   to add its own default options (it does so when a project is created);
+ *   a byte-for-byte check would fail on every legitimate IDE write;
  * - the pointers select exactly the repository scheme by value:
  *   `PREFERRED_SCHEME` and `PROJECT_PROFILE` in `options/project.default.xml`,
  *   `PREFERRED_PROJECT_CODE_STYLE` in `options/code.style.schemes`, the
@@ -26,7 +28,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import process from "node:process";
 import { pointerProblem } from "./lib/ide-pointers.ts";
-import { BUILDERS, IDEA_SOURCES } from "./lib/ide-reference.ts";
+import { BUILDERS, IDEA_SOURCES, optionPairs } from "./lib/ide-reference.ts";
 import type { IdeStateFailure } from "./lib/ide-state.ts";
 import {
   CODE_STYLE_SCHEMES_POINTER,
@@ -77,7 +79,9 @@ const checkFreshness = (): IdeStateFailure[] => {
 };
 
 /**
- * Check the named schemes against the generated reference.
+ * Check that the machine schemes keep every option from the generated reference.
+ * Extra options written by the IDE are allowed; a missing or changed repository
+ * option is drift and must be repaired with `npm run sync:ide`.
  * @param ideRoot - WebStorm config root
  * @returns list of mismatches
  */
@@ -90,12 +94,18 @@ const checkSchemes = (ideRoot: string): IdeStateFailure[] => {
       failures.push({ file: reference, problem: "reference file is missing; run npm run gen:ide-reference" });
       continue;
     }
-    const expected = readFileSync(reference, "utf8");
+    const expected = optionPairs(readFileSync(reference, "utf8"));
     const actual = readIfExists(target);
     if (actual === null) {
       failures.push({ file: target, problem: "scheme file is missing; run npm run sync:ide" });
-    } else if (actual !== expected) {
-      failures.push({ file: target, problem: "differs from the reference; run npm run sync:ide" });
+      continue;
+    }
+    const missing = [...expected].filter((pair) => !optionPairs(actual).has(pair));
+    if (missing.length > 0) {
+      failures.push({
+        file: target,
+        problem: `repository options missing or changed: ${missing.slice(0, 5).join(", ")}; run npm run sync:ide`,
+      });
     }
   }
   return failures;

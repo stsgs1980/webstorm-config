@@ -223,13 +223,23 @@ describe("check-ide-state", () => {
     assert.match(result.stdout, /\[SKIP] project files/);
   });
 
-  it("fails when a global scheme drifts from the reference", () => {
+  it("fails when a repository option is missing from the global scheme", () => {
     const base = newBase();
     const dir = makeIdeDir(base, "2026.3");
-    writeFileSync(join(dir, "codestyles", SCHEME_FILE), "<stale />");
+    writeFileSync(join(dir, "codestyles", SCHEME_FILE), "<code_scheme />");
     const result = run(base);
     assert.equal(result.status, 1);
-    assert.match(result.stderr, /\[FAIL].*sync:ide/);
+    assert.match(result.stderr, /\[FAIL].*repository options missing or changed.*sync:ide/);
+  });
+
+  it("passes when the IDE adds its own default options to the global scheme", () => {
+    const base = newBase();
+    const dir = makeIdeDir(base, "2026.3");
+    const machine = readFileSync(join(dir, "codestyles", SCHEME_FILE), "utf8");
+    writeFileSync(join(dir, "codestyles", SCHEME_FILE), `${machine}\n<option name="IDE_DEFAULT" value="true" />`);
+    const result = run(base);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /\[OK] IDE state matches/);
   });
 
   it("fails when a pointer selects another existing scheme by name", () => {

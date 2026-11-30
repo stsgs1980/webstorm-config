@@ -146,6 +146,20 @@ export const buildInspectionProfile = (projectXml: string): string => {
   return `${wrapLongTools(dedent(collapseEmptyTools(stripScopes(renamed)))).replace(/\n+$/, "")}\n`;
 };
 
+/**
+ * Collect every `name`/`value` option pair from a scheme file. Only pairs are
+ * compared, so IDE-added defaults do not mask a changed repository rule.
+ * @param content - scheme XML text
+ * @returns set of `name=value` strings
+ */
+export const optionPairs = (content: string): Set<string> => {
+  const pairs = new Set<string>();
+  for (const match of content.matchAll(/<option name="([^"]+)" value="([^"]*)"/g)) {
+    pairs.add(`${match[1]}=${match[2]}`);
+  }
+  return pairs;
+};
+
 /** Per-group builder from the project source file to the machine file content. */
 export const BUILDERS: Record<SchemeGroup, (projectXml: string) => string> = {
   codestyles: buildCodeStyleScheme,

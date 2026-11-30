@@ -411,8 +411,10 @@ scope `generated_changelog`, который глушит проверки в с�
 
 - `generated/ide-reference/` свеж относительно `.idea/` (иначе
   `npm run gen:ide-reference`);
-- глобальные копии совпадают с `generated/ide-reference/` (иначе
-  `npm run sync:ide`);
+- глобальные копии содержат все опции из `generated/ide-reference/` с теми же
+  значениями (иначе `npm run sync:ide`). Дополнительные опции, которые IDE
+  записывает сама, например дефолты для новых языков, не считаются дрейфом:
+  побайтовое сравнение ломалось при каждом создании проекта;
 - каждый указатель по значению равен `webstorm-config-ide`: два в
   `project.default.xml`, `PREFERRED_PROJECT_CODE_STYLE` в `code.style.schemes`
   и профиль в `editor.xml`; фантомный `codestyles/codeStyleConfig.xml`
