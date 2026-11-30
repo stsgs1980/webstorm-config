@@ -7,6 +7,7 @@
 - address remaining inspection findings ([471982b](https://github.com/stsgs1980/webstorm-config/commit/471982b4671829de66cf299d42c71c179a7d89a5))
 - **changelog:** clean the temp context file on every exit ([4e85255](https://github.com/stsgs1980/webstorm-config/commit/4e8525547732a1ddc2b69169d8e6a0967bfebe06))
 - **ide:** align trailing comma and quote options with IDE 2026.3 ([8ffa515](https://github.com/stsgs1980/webstorm-config/commit/8ffa515e2755acc535b0c0761a6b653b74151c1f))
+- **ide:** compare scheme options, not bytes, in the gate ([49b9cea](https://github.com/stsgs1980/webstorm-config/commit/49b9cea5423bbfaa484c5f5f399d5237ebfbef64))
 - **ide:** gate and restore the new-project code style pointer ([b247de0](https://github.com/stsgs1980/webstorm-config/commit/b247de0353879a71f01dcde09d85fb546392f8a1))
 - resolve inspection findings in JSDoc and test helpers ([def4d3a](https://github.com/stsgs1980/webstorm-config/commit/def4d3ae81f25840623b44d4b76a798167f5382d))
 - use os.platform instead of deprecated process.platform ([0681537](https://github.com/stsgs1980/webstorm-config/commit/068153756f23ce4399a42792994fd2d875aa1fc0))
