@@ -78,10 +78,15 @@ const checkFreshness = (): IdeStateFailure[] => {
   return failures;
 };
 
+/** Project-only options the IDE reads from Project.xml but never persists to the machine copy. */
+const PROJECT_ONLY_OPTIONS = new Set(["USE_DOUBLE_QUOTES"]);
+
 /**
  * Check that the machine schemes keep every option from the generated reference.
  * Extra options written by the IDE are allowed; a missing or changed repository
- * option is drift and must be repaired with `npm run sync:ide`.
+ * option is drift and must be repaired with `npm run sync:ide`. Project-only
+ * options that the IDE never persists to the machine copy are skipped: they
+ * are verified in the project file by `check:style-consistency`.
  * @param ideRoot - WebStorm config root
  * @returns list of mismatches
  */
@@ -100,7 +105,9 @@ const checkSchemes = (ideRoot: string): IdeStateFailure[] => {
       failures.push({ file: target, problem: "scheme file is missing; run npm run sync:ide" });
       continue;
     }
-    const missing = [...expected].filter((pair) => !optionPairs(actual).has(pair));
+    const missing = [...expected].filter(
+      (pair) => !PROJECT_ONLY_OPTIONS.has(pair.split("=")[0]) && !optionPairs(actual).has(pair),
+    );
     if (missing.length > 0) {
       failures.push({
         file: target,
