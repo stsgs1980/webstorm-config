@@ -48,8 +48,8 @@
 **1. Установите зависимости:**
 
 ```bash
-npm install -D jsdom @testing-library/react @testing-library/jest-dom \
-  @testing-library/user-event
+npm install -D jsdom @testing-library/react @testing-library/dom \
+  @testing-library/jest-dom @testing-library/user-event
 ```
 
 **2. Обновите `vitest.config.ts`:**
@@ -121,7 +121,8 @@ describe("Button", () => {
     const onClick = vi.fn();
     render(<Button onClick={onClick}>Submit</Button>);
 
-    await userEvent.click(screen.getByRole("button", { name: "Submit" }));
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "Submit" }));
 
     expect(onClick).toHaveBeenCalledOnce();
   });

@@ -5,6 +5,9 @@
 Чеклист для проекта, полученного из репозитория `webstorm-config`. Файл остаётся
 в репозитории проекта вместе с конфигами.
 
+> Не удаляйте `README.template.md`, `docs/kickoff.md`, `docs/sources.md` и историю
+> `CHANGELOG.md` из шаблона: они нужны до Step 1, в форке их заменяют или удаляют.
+
 ## Step 0: Get the project
 
 - Клонируйте свой форк `webstorm-config` через `File | New | Get from Version
@@ -41,8 +44,9 @@ Control`. Empty Project и `Tools | Save Project as Template` не перено�
    Файл должен содержать ровно эту строку. В проекте без тегов генератор
    считает header-only блок пустым и оставляет маркер без заголовка.
 
-4. Удалите `docs/kickoff.md` (стартовый промт шаблона): в новом проекте
-   он не нужен. Закоммитьте удаление.
+4. Удалите `docs/kickoff.md` (стартовый промт шаблона) и `docs/sources.md`
+   (источники проверки документации): в новом проекте они не нужны.
+   Закоммитьте удаление.
 
 5. Переименуйте `.idea/webstorm-config.iml` и поправьте `.idea/modules.xml`:
 
@@ -358,7 +362,7 @@ npx husky init
 
 | Стек   | Prettier                          | ESLint                        | Игноры        |
 | ------ | --------------------------------- | ----------------------------- | ------------- |
-| Astro  | `prettier-plugin-astro`           | `@astrojs/eslint-plugin` (\*) | `.astro/`     |
+| Astro  | `prettier-plugin-astro`           | `eslint-plugin-astro` (*)     | `.astro/`     |
 | Vue    | Без плагинов                      | `eslint-plugin-vue` (\*\*)    | `lint-staged` |
 | Svelte | `prettier-plugin-svelte` (\*\*\*) | `flat/recommended` (\*\*\*\*) | `lint-staged` |
 

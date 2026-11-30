@@ -28,6 +28,7 @@
 | [architecture.md](docs/architecture.md)                   | да              | Границы модулей              |
 | [security.md](docs/security.md)                           | да              | Правила безопасного кода     |
 | [api.md](docs/api.md)                                     | да              | Конвенции HTTP API           |
+| [sources.md](docs/sources.md)                             | удаляется       | Официальные источники        |
 | [AGENTS.md](AGENTS.md)                                    | да              | Обязательные правила         |
 | [SECURITY.md](SECURITY.md)                                | да              | Политика уязвимостей         |
 | [CHANGELOG.md](CHANGELOG.md)                              | генерируется    | История версий               |

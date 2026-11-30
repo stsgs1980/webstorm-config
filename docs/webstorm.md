@@ -18,7 +18,8 @@ WebStorm часть из них **не подхватывает автомати
 
 ## Уровни настроек: проект, машина, личное
 
-Три уровня не конфликтуют: проект перекрывает глобальные настройки IDE.
+Уровни различаются областью действия: проектные настройки действуют только в
+текущем проекте, глобальные — во всех проектах этой установки IDE.
 
 | Уровень        | Где физически                           | Действует                       | Кто главнее        |
 | -------------- | --------------------------------------- | ------------------------------- | ------------------ |
@@ -40,10 +41,14 @@ Settings for New Projects (`File | New Projects Setup | Settings for New
 Projects | Editor | Code Style`) задаёт только указатели и галочки: WebStorm
 не копирует `.idea/codeStyles/Project.xml` в новый проект.
 
-`Tools | Save Project as Template` тоже не переносит правила. В WebStorm 2026.3
-архив содержит `.idea/description.html`, `.idea/template-meta.xml` и `root0/`
-с файлами репозитория. Каталогов `codeStyles`, `inspectionProfiles`,
-`fileTemplates`, `liveTemplates`, `dictionaries` и `scopes` в нём нет.
+`Tools | Save Project as Template` тоже не переносит правила на этой машине:
+официальная документация обещает, что шаблон сохраняет все настройки из `.idea`:
+«WebStorm сохраняет настройки из `.idea` папку в шаблоне» в русской справке.
+В собранном здесь архиве WebStorm 2026.3 (сборка WS-263.7307.202) лежат только
+`.idea/description.html`, `.idea/template-meta.xml` и `root0/` с файлами репозитория.
+Каталогов `codeStyles`, `inspectionProfiles`, `fileTemplates`, `liveTemplates`,
+`dictionaries` и `scopes` в нём нет. `[ENV-LOCKED]`: зависит от сборки IDE;
+проверено трижды 30.11.2026.
 
 Что работает без `.idea/`: `.editorconfig` и конфиги линтеров из корня
 репозитория. ESLint и Prettier включаются автоматически, когда пакет есть
@@ -207,7 +212,7 @@ WebStorm ложно подсвечивает `\p{Extended_Pictographic}` как 
 
 ### Что делает
 
-- Это Advanced Commit Checks: IDE анализирует изменённые файлы после коммита и
+- Это Advanced Commit Checks: IDE анализирует изменённые файлы до коммита и
   показывает уведомление с найденными проблемами.
 - Блокирует коммит не он, а Husky + lint-staged; анализ IDE - дополнительный
   слой, который видит инспекции, недоступные CLI.
