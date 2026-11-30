@@ -34,6 +34,24 @@ WebStorm часть из них **не подхватывает автомати
 `%APPDATA%` (живые шаблоны, глобальные схема и профиль) и развозит по машине
 один раз по runbook [webstorm-settings.md](webstorm-settings.md).
 
+### Почему новые проекты не получают правил
+
+Settings for New Projects (`File | New Projects Setup | Settings for New
+Projects | Editor | Code Style`) задаёт только указатели и галочки: WebStorm
+не копирует `.idea/codeStyles/Project.xml` в новый проект.
+
+`Tools | Save Project as Template` тоже не переносит правила. В WebStorm 2026.3
+архив содержит `.idea/description.html`, `.idea/template-meta.xml` и `root0/`
+с файлами репозитория. Каталогов `codeStyles`, `inspectionProfiles`,
+`fileTemplates`, `liveTemplates`, `dictionaries` и `scopes` в нём нет.
+
+Что работает без `.idea/`: `.editorconfig` и конфиги линтеров из корня
+репозитория. ESLint и Prettier включаются автоматически, когда пакет есть
+в `package.json`, а конфиг (`eslint.config.js`, `.prettierrc`) лежит в проекте.
+
+Поэтому новый проект с полными правилами получают клоном или копированием
+`.idea/` по списку в [getting-started.md](getting-started.md).
+
 ### Что из клона работает сразу
 
 | Настройка               | Файл в репо                              | Из клона               | На машину              |

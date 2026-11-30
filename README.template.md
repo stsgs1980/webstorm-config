@@ -124,15 +124,15 @@ IDE: [docs/webstorm.md](docs/webstorm.md) — какие настройки пр
 
 ## Docs
 
-| Документ                                      | О чём                                 |
-| --------------------------------------------- | ------------------------------------- |
-| [getting-started.md](docs/getting-started.md) | Фреймворк, `src/`, Tailwind, проверка |
-| [webstorm.md](docs/webstorm.md)               | Настройка WebStorm                    |
-| [testing.md](docs/testing.md)                 | Vitest, `jsdom`, Testing Library      |
-| [markdown.md](docs/markdown.md)               | Правила оформления `.md`              |
-| [architecture.md](docs/architecture.md)       | Границы модулей и зависимости         |
-| [security.md](docs/security.md)               | Секреты, вход, авторизация            |
-| [api.md](docs/api.md)                         | Контракты HTTP API                    |
+| Документ                                      | О чём                              |
+| --------------------------------------------- | ---------------------------------- |
+| [getting-started.md](docs/getting-started.md) | Клон, конфиги, фреймворк, проверка |
+| [webstorm.md](docs/webstorm.md)               | Настройка WebStorm                 |
+| [testing.md](docs/testing.md)                 | Vitest, `jsdom`, Testing Library   |
+| [markdown.md](docs/markdown.md)               | Правила оформления `.md`           |
+| [architecture.md](docs/architecture.md)       | Границы модулей и зависимости      |
+| [security.md](docs/security.md)               | Секреты, вход, авторизация         |
+| [api.md](docs/api.md)                         | Контракты HTTP API                 |
 
 ## Architecture
 

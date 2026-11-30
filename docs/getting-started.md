@@ -2,8 +2,27 @@
 
 # Getting started (after fork)
 
-Чеклист после создания проекта из шаблона `webstorm-config`. Файл остаётся в репозитории
-проекта вместе с конфигами.
+Чеклист для проекта, полученного из репозитория `webstorm-config`. Файл остаётся
+в репозитории проекта вместе с конфигами.
+
+## Step 0: Get the project
+
+- Клонируйте свой форк `webstorm-config` через `File | New | Get from Version
+Control`. Empty Project и `Tools | Save Project as Template` не переносят
+  `.idea/`: правила из них не появятся.
+
+### Если проект уже создан через шаблон
+
+Если вы уже создали проект через Empty Project или `Save Project as Template`,
+скопируйте недостающие файлы из клона:
+
+1. Скопируйте корневые конфиги по списку из раздела «Migrating existing
+   projects → 1. Скопируйте конфиги».
+2. Скопируйте всё `.idea/` по инвентарю из [webstorm.md](webstorm.md) §10.
+   `.idea/liveTemplates/` IDE не читает: импортируйте XML вручную, как в Step 1.
+3. Проверьте `npm run check:docs` и `npm run check:ide-state`.
+
+Без этого проект останется с дефолтами IDE: шаблон переносит только `root0/`.
 
 ## Step 1: Basic setup
 
@@ -40,7 +59,8 @@
 7. Импортируйте live templates: `.idea/liveTemplates/` IDE не читает, XML-файлы
    там лежат для ручного импорта. Перенесите группы `React`, `Testing`,
    `TypeScript`, `Utilities` в `Settings` -> `Editor` -> `Live Templates`
-   (Ctrl+V); пошагово — [live-templates/README.md](live-templates/README.md#импорт).
+   (Ctrl+V); пошагово — [live-templates/README.md](live-templates/README.md),
+   раздел «Импорт».
    Проверка: в `.tsx` наберите `rafce` и нажмите `Tab` — развернётся компонент.
 
 ## Step 2: Framework dependencies
@@ -213,6 +233,24 @@ tsconfig.base.json
 vitest.config.ts
 ```
 
+Из `.idea/` скопируйте переносимые настройки:
+
+```text
+.idea/codeStyles/Project.xml
+.idea/codeStyles/codeStyleConfig.xml
+.idea/inspectionProfiles/
+.idea/fileTemplates/
+.idea/dictionaries/
+.idea/scopes/
+.idea/jsLinters/eslint.xml
+.idea/prettier.xml
+.idea/modules.xml
+.idea/webstorm-config.iml
+```
+
+`.idea/liveTemplates/` IDE не читает: XML-файлы там лежат для ручного импорта,
+см. Step 1 и [webstorm.md](webstorm.md).
+
 `scripts/` нужен для `check:file-length` и `check:docs` из шага 5; без него эти
 команды в Verify упадут с `ENOENT`.
 
@@ -268,8 +306,10 @@ npx husky init
 
 ### 4. WebStorm
 
-Скопируйте `.idea/codeStyles/` из шаблона в `.idea/` проекта — схема Code Style применяется
-автоматически (отдельные действия не нужны). Остальные шаги — [webstorm.md](webstorm.md).
+Скопируйте из шаблона всё `.idea/`, перечисленное в шаге 1, и переименуйте
+`.idea/webstorm-config.iml` под имя проекта, как в Step 1. Схема Code Style и
+профиль инспекций применяются автоматически. Живые шаблоны импортируйте
+вручную, как описано в [webstorm.md](webstorm.md).
 
 ### 5. Скрипты
 
