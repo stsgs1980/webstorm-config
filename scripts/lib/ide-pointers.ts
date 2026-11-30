@@ -2,7 +2,7 @@
  * Pointer repair for the machine-level scheme selection. The pointers are what
  * make WebStorm apply the global copies to new projects; restoring the scheme
  * bytes without them is the blind spot that leaves projects silently on stock
- * settings (defect N2 in `drafts/ide-profiles-verification.md`).
+ * settings (see the pointer section in `docs/webstorm-settings.md`).
  *
  * The writers are surgical: they replace the known option/attribute values in
  * place, insert a missing option into its owning component, or append a
@@ -21,7 +21,8 @@ import {
 } from "./ide-state.ts";
 
 /** One pointer that selects a named scheme: an option or a component attribute. */
-export type SchemePointer = (typeof SCHEME_POINTERS)[number] | typeof EDITOR_POINTER;
+export type SchemePointer =
+  (typeof SCHEME_POINTERS)[number] | typeof EDITOR_POINTER | typeof CODE_STYLE_SCHEMES_POINTER;
 
 /**
  * Describe why a settings file does not select the repository scheme.
