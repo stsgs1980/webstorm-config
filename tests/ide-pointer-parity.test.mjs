@@ -9,8 +9,9 @@ import process from "node:process";
 import { fileURLToPath, URL } from "node:url";
 // noinspection NpmUsedModulesInstalled
 import { afterEach, describe, it } from "vitest";
-import { CODE_STYLE_SCHEMES_POINTER, EDITOR_POINTER, SCHEME_FILE, SCHEME_NAME } from "../scripts/lib/ide-state.ts";
+import { SCHEME_FILE, SCHEME_NAME } from "../scripts/lib/ide-state.ts";
 import { jetbrainsEnv, jetbrainsRoot } from "./lib/ide-env.mjs";
+import { writeCorrectPointers, writeDriftedPointers } from "./lib/ide-pointer-fixtures.mjs";
 
 const CHECK = fileURLToPath(new URL("../scripts/check-ide-state.ts", import.meta.url));
 const SYNC = fileURLToPath(new URL("../scripts/sync-ide-settings.ts", import.meta.url));
@@ -45,37 +46,6 @@ const newBase = () => {
 const reference = (group) => readFileSync(join(REPO, "generated", "ide-reference", group, SCHEME_FILE), "utf8");
 
 /**
- * Correct content of `options/project.default.xml` pointer values.
- * @returns {string} file content
- */
-const correctProjectOptions = () =>
-  `<application>\n  <component name="ProjectManager">\n    <defaultProject>\n` +
-  `      <component name="InspectionProjectProfileManager">\n` +
-  `        <option name="PROJECT_PROFILE" value="${SCHEME_NAME}" />\n` +
-  `        <option name="USE_PROJECT_PROFILE" value="false" />\n` +
-  `      </component>\n` +
-  `      <component name="ProjectCodeStyleConfiguration">\n` +
-  `        <option name="PREFERRED_SCHEME" value="${SCHEME_NAME}" />\n` +
-  `      </component>\n    </defaultProject>\n  </component>\n</application>\n`;
-
-/**
- * Correct content of `options/editor.xml` pointer attribute.
- * @returns {string} file content
- */
-const correctEditor = () =>
-  `<application>\n  <component name="${EDITOR_POINTER.component}" ${EDITOR_POINTER.attribute}="${SCHEME_NAME}" />\n` +
-  `</application>\n`;
-
-/**
- * Correct content of `options/code.style.schemes` pointer values.
- * @returns {string} file content
- */
-const correctCodeStyleSchemes = () =>
-  `<application>\n  <component name="${CODE_STYLE_SCHEMES_POINTER.owner}">\n` +
-  `    <option name="${CODE_STYLE_SCHEMES_POINTER.option}" value="${SCHEME_NAME}" />\n` +
-  `  </component>\n</application>\n`;
-
-/**
  * Create the machine layout both entry points read: a WebStorm directory with
  * the repository schemes, and pointer files only when requested.
  * @param {string} base - fixture JetBrains base directory
@@ -90,9 +60,7 @@ const makeIdeDir = (base, pointers) => {
   }
   if (pointers) {
     mkdirSync(join(dir, "options"), { recursive: true });
-    writeFileSync(join(dir, "options", "project.default.xml"), correctProjectOptions());
-    writeFileSync(join(dir, "options", "code.style.schemes"), correctCodeStyleSchemes());
-    writeFileSync(join(dir, "options", "editor.xml"), correctEditor());
+    writeCorrectPointers(dir);
   }
   return dir;
 };
@@ -171,15 +139,7 @@ describe("ide pointer parity", () => {
   it("оба входа одинаково описывают дрейф значения указателя", () => {
     const base = newBase();
     const dir = makeIdeDir(base, true);
-    writeFileSync(
-      join(dir, "options", "project.default.xml"),
-      correctProjectOptions().replaceAll(`value="${SCHEME_NAME}"`, 'value="Default"'),
-    );
-    writeFileSync(
-      join(dir, "options", "code.style.schemes"),
-      correctCodeStyleSchemes().replaceAll(`value="${SCHEME_NAME}"`, 'value="Default"'),
-    );
-    writeFileSync(join(dir, "options", "editor.xml"), correctEditor().replaceAll(`="${SCHEME_NAME}"`, '="Default"'));
+    writeDriftedPointers(dir);
     const fromGate = gate(base);
     const fromSync = check(base);
     const drift = `is "Default", expected "${SCHEME_NAME}"`;
