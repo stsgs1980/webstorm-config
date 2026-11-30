@@ -44,9 +44,11 @@ Runbook: как перенести настройки из репозитори�
 (проба 14.11.2026). Они не хранилище: `.idea/` - единственное место ручного
 редактирования, `npm run gen:ide-reference` собирает из него
 `generated/ide-reference/`, `npm run sync:ide` разворачивает его на машину
-вместе с указателями. Гейт
+вместе с указателями: `PREFERRED_SCHEME` и `PROJECT_PROFILE` в
+`options/project.default.xml`, `PREFERRED_PROJECT_CODE_STYLE` в
+`options/code.style.schemes` и профиль в `options/editor.xml`. Гейт
 `npm run check:ide-state` проверяет свежесть эталона, байты копий, значения
-указателей и неизменность проектных файлов в `.idea/` против HEAD.
+всех четырёх указателей и неизменность проектных файлов в `.idea/` против HEAD.
 Машинные проверки IDE выполняются локально (pre-push); CI проверяет только
 репозиторную часть. На машине без WebStorm IDE-проверки пропускаются.
 

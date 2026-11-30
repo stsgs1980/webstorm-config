@@ -11,7 +11,14 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { EDITOR_POINTER, readComponentAttribute, readOptionValue, SCHEME_NAME, SCHEME_POINTERS } from "./ide-state.ts";
+import {
+  CODE_STYLE_SCHEMES_POINTER,
+  EDITOR_POINTER,
+  readComponentAttribute,
+  readOptionValue,
+  SCHEME_NAME,
+  SCHEME_POINTERS,
+} from "./ide-state.ts";
 
 /** One pointer that selects a named scheme: an option or a component attribute. */
 export type SchemePointer = (typeof SCHEME_POINTERS)[number] | typeof EDITOR_POINTER;
@@ -124,6 +131,16 @@ export const syncPointers = (ideRoot: string, check: boolean): number => {
         `      <component name="ProjectCodeStyleConfiguration">\n` +
         `        <option name="PREFERRED_SCHEME" value="${SCHEME_NAME}" />\n` +
         `      </component>\n    </defaultProject>\n  </component>\n</application>\n`,
+    },
+    {
+      file: join(ideRoot, "options", "code.style.schemes"),
+      pointers: [CODE_STYLE_SCHEMES_POINTER],
+      apply: (content: string): string =>
+        withOptionValue(content, CODE_STYLE_SCHEMES_POINTER.option, CODE_STYLE_SCHEMES_POINTER.owner, SCHEME_NAME),
+      template:
+        `<application>\n  <component name="${CODE_STYLE_SCHEMES_POINTER.owner}">\n` +
+        `    <option name="${CODE_STYLE_SCHEMES_POINTER.option}" value="${SCHEME_NAME}" />\n` +
+        `  </component>\n</application>\n`,
     },
     {
       file: join(ideRoot, "options", "editor.xml"),

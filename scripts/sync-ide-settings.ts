@@ -10,10 +10,11 @@
  *   `generated/ide-reference/` - the copies WebStorm and its Settings Sync can
  *   overwrite;
  * - write the profile pointers so the machine selects exactly that IDE profile:
- *   `PREFERRED_SCHEME` and `PROJECT_PROFILE` in `options/project.default.xml`
- *   and the `profile` attribute of `DaemonCodeAnalyzerSettings` in
- *   `options/editor.xml`. Restoring bytes without pointers was the blind spot
- *   that left projects silently on stock settings;
+ *   `PREFERRED_SCHEME` and `PROJECT_PROFILE` in `options/project.default.xml`,
+ *   `PREFERRED_PROJECT_CODE_STYLE` in `options/code.style.schemes`, and the
+ *   `profile` attribute of `DaemonCodeAnalyzerSettings` in `options/editor.xml`.
+ *   Restoring bytes without pointers was the blind spot that left projects
+ *   silently on stock settings;
  * - delete the phantom `codestyles/codeStyleConfig.xml`, which re-points new
  *   projects at the global IDE profile.
  *

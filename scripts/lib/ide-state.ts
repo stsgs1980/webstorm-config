@@ -125,6 +125,18 @@ export const SCHEME_POINTERS = [
   },
 ] as const;
 
+/**
+ * Option-based pointer selecting the IDE-level code style for new projects.
+ * Stored in `options/code.style.schemes`, not in `project.default.xml`, and
+ * read by `CodeStyleSettingsManager` in the installed IDE. A `Default` value
+ * here silently defeats the `PREFERRED_SCHEME` pointer in `project.default.xml`.
+ */
+export const CODE_STYLE_SCHEMES_POINTER = {
+  file: "options/code.style.schemes",
+  option: "PREFERRED_PROJECT_CODE_STYLE",
+  owner: "CodeStyleSettingsManager",
+} as const;
+
 /** Attribute-based pointer selecting the inspection profile in `options/editor.xml`. */
 export const EDITOR_POINTER = {
   file: "options/editor.xml",

@@ -11,6 +11,7 @@ import { fileURLToPath, URL } from "node:url";
 import { afterEach, describe, it } from "vitest";
 import { BUILDERS, IDEA_SOURCES } from "../scripts/lib/ide-reference.ts";
 import {
+  CODE_STYLE_SCHEMES_POINTER,
   EDITOR_POINTER,
   findNewestWebStormDir,
   isNewer,
@@ -96,6 +97,12 @@ const makeIdeDir = (base, version) => {
       `      <component name="ProjectCodeStyleConfiguration">\n` +
       `        <option name="PREFERRED_SCHEME" value="${SCHEME_NAME}" />\n` +
       `      </component>\n    </defaultProject>\n  </component>\n</application>\n`,
+  );
+  writeFileSync(
+    join(dir, "options", "code.style.schemes"),
+    `<application>\n  <component name="${CODE_STYLE_SCHEMES_POINTER.owner}">\n` +
+      `    <option name="${CODE_STYLE_SCHEMES_POINTER.option}" value="${SCHEME_NAME}" />\n` +
+      `  </component>\n</application>\n`,
   );
   writeFileSync(
     join(dir, "options", "editor.xml"),
@@ -236,6 +243,21 @@ describe("check-ide-state", () => {
     writeFileSync(join(dir, "options", "project.default.xml"), drifted);
     const result = run(base);
     assert.equal(result.status, 1);
+    assert.match(result.stderr, /is "Default", expected/);
+  });
+
+  it("fails when code.style.schemes selects another code style for new projects", () => {
+    const base = newBase();
+    const dir = makeIdeDir(base, "2026.3");
+    writeFileSync(
+      join(dir, "options", "code.style.schemes"),
+      `<application>\n  <component name="${CODE_STYLE_SCHEMES_POINTER.owner}">\n` +
+        `    <option name="${CODE_STYLE_SCHEMES_POINTER.option}" value="Default" />\n` +
+        `  </component>\n</application>\n`,
+    );
+    const result = run(base);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /\[FAIL].*code\.style\.schemes/);
     assert.match(result.stderr, /is "Default", expected/);
   });
 

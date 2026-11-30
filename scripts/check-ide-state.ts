@@ -11,8 +11,8 @@
  *   identical to the generated reference;
  * - the pointers select exactly the repository scheme by value:
  *   `PREFERRED_SCHEME` and `PROJECT_PROFILE` in `options/project.default.xml`,
- *   the `profile` attribute of `DaemonCodeAnalyzerSettings` in
- *   `options/editor.xml`;
+ *   `PREFERRED_PROJECT_CODE_STYLE` in `options/code.style.schemes`, the
+ *   `profile` attribute of `DaemonCodeAnalyzerSettings` in `options/editor.xml`;
  * - the phantom `codestyles/codeStyleConfig.xml` is absent;
  * - every tracked `.idea` file is unchanged against HEAD, so an IDE
  *   overwrite is caught before it reaches a commit.
@@ -29,6 +29,7 @@ import { pointerProblem } from "./lib/ide-pointers.ts";
 import { BUILDERS, IDEA_SOURCES } from "./lib/ide-reference.ts";
 import type { IdeStateFailure } from "./lib/ide-state.ts";
 import {
+  CODE_STYLE_SCHEMES_POINTER,
   EDITOR_POINTER,
   findNewestWebStormDir,
   PHANTOM_FILE,
@@ -120,6 +121,11 @@ const checkPointers = (ideRoot: string): IdeStateFailure[] => {
   const editorProblem = pointerProblem(readIfExists(editorFile), EDITOR_POINTER);
   if (editorProblem !== null) {
     failures.push({ file: editorFile, problem: editorProblem });
+  }
+  const codeStyleSchemesFile = join(ideRoot, CODE_STYLE_SCHEMES_POINTER.file);
+  const codeStyleSchemesProblem = pointerProblem(readIfExists(codeStyleSchemesFile), CODE_STYLE_SCHEMES_POINTER);
+  if (codeStyleSchemesProblem !== null) {
+    failures.push({ file: codeStyleSchemesFile, problem: codeStyleSchemesProblem });
   }
   return failures;
 };

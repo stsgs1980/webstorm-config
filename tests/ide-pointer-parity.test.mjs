@@ -9,14 +9,14 @@ import process from "node:process";
 import { fileURLToPath, URL } from "node:url";
 // noinspection NpmUsedModulesInstalled
 import { afterEach, describe, it } from "vitest";
-import { EDITOR_POINTER, SCHEME_FILE, SCHEME_NAME } from "../scripts/lib/ide-state.ts";
+import { CODE_STYLE_SCHEMES_POINTER, EDITOR_POINTER, SCHEME_FILE, SCHEME_NAME } from "../scripts/lib/ide-state.ts";
 import { jetbrainsEnv, jetbrainsRoot } from "./lib/ide-env.mjs";
 
 const CHECK = fileURLToPath(new URL("../scripts/check-ide-state.ts", import.meta.url));
 const SYNC = fileURLToPath(new URL("../scripts/sync-ide-settings.ts", import.meta.url));
 const REPO = fileURLToPath(new URL("..", import.meta.url));
 const VERSION = "WebStorm2026.3";
-const POINTER_FILES = ["options/project.default.xml", "options/editor.xml"];
+const POINTER_FILES = ["options/project.default.xml", "options/code.style.schemes", "options/editor.xml"];
 
 /** Temp directories created by the current test, removed in afterEach. */
 const tempDirs = [];
@@ -67,6 +67,15 @@ const correctEditor = () =>
   `</application>\n`;
 
 /**
+ * Correct content of `options/code.style.schemes` pointer values.
+ * @returns {string} file content
+ */
+const correctCodeStyleSchemes = () =>
+  `<application>\n  <component name="${CODE_STYLE_SCHEMES_POINTER.owner}">\n` +
+  `    <option name="${CODE_STYLE_SCHEMES_POINTER.option}" value="${SCHEME_NAME}" />\n` +
+  `  </component>\n</application>\n`;
+
+/**
  * Create the machine layout both entry points read: a WebStorm directory with
  * the repository schemes, and pointer files only when requested.
  * @param {string} base - fixture JetBrains base directory
@@ -82,6 +91,7 @@ const makeIdeDir = (base, pointers) => {
   if (pointers) {
     mkdirSync(join(dir, "options"), { recursive: true });
     writeFileSync(join(dir, "options", "project.default.xml"), correctProjectOptions());
+    writeFileSync(join(dir, "options", "code.style.schemes"), correctCodeStyleSchemes());
     writeFileSync(join(dir, "options", "editor.xml"), correctEditor());
   }
   return dir;
@@ -164,6 +174,10 @@ describe("ide pointer parity", () => {
     writeFileSync(
       join(dir, "options", "project.default.xml"),
       correctProjectOptions().replaceAll(`value="${SCHEME_NAME}"`, 'value="Default"'),
+    );
+    writeFileSync(
+      join(dir, "options", "code.style.schemes"),
+      correctCodeStyleSchemes().replaceAll(`value="${SCHEME_NAME}"`, 'value="Default"'),
     );
     writeFileSync(join(dir, "options", "editor.xml"), correctEditor().replaceAll(`="${SCHEME_NAME}"`, '="Default"'));
     const fromGate = gate(base);

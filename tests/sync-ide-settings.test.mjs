@@ -9,7 +9,13 @@ import process from "node:process";
 import { fileURLToPath, URL } from "node:url";
 // noinspection NpmUsedModulesInstalled
 import { afterEach, describe, it } from "vitest";
-import { EDITOR_POINTER, PHANTOM_FILE, SCHEME_FILE, SCHEME_NAME } from "../scripts/lib/ide-state.ts";
+import {
+  CODE_STYLE_SCHEMES_POINTER,
+  EDITOR_POINTER,
+  PHANTOM_FILE,
+  SCHEME_FILE,
+  SCHEME_NAME,
+} from "../scripts/lib/ide-state.ts";
 
 const SCRIPT = fileURLToPath(new URL("../scripts/sync-ide-settings.ts", import.meta.url));
 const REPO = fileURLToPath(new URL("..", import.meta.url));
@@ -69,6 +75,15 @@ const correctEditor = () =>
   `${EDITOR_POINTER.attribute}="${SCHEME_NAME}" />\n</application>\n`;
 
 /**
+ * Correct content of `options/code.style.schemes`.
+ * @returns {string}
+ */
+const correctCodeStyleSchemes = () =>
+  `<application>\n  <component name="${CODE_STYLE_SCHEMES_POINTER.owner}">\n` +
+  `    <option name="${CODE_STYLE_SCHEMES_POINTER.option}" value="${SCHEME_NAME}" />\n` +
+  `  </component>\n</application>\n`;
+
+/**
  * Create a fixture WebStorm directory with per-group payload contents and
  * correct pointers.
  * @param {string} base - fixture JetBrains base directory
@@ -84,6 +99,7 @@ const makeIdeDir = (base, version, contentFor) => {
   }
   mkdirSync(join(dir, "options"), { recursive: true });
   writeFileSync(join(dir, "options", "project.default.xml"), correctProjectOptions());
+  writeFileSync(join(dir, "options", "code.style.schemes"), correctCodeStyleSchemes());
   writeFileSync(join(dir, "options", "editor.xml"), correctEditor());
   return dir;
 };
@@ -141,6 +157,7 @@ describe("sync-ide-settings", () => {
     }
     const dir = join(base, "WebStorm2026.3");
     assert.equal(readFileSync(join(dir, "options", "project.default.xml"), "utf8"), correctProjectOptions());
+    assert.equal(readFileSync(join(dir, "options", "code.style.schemes"), "utf8"), correctCodeStyleSchemes());
     assert.equal(readFileSync(join(dir, "options", "editor.xml"), "utf8"), correctEditor());
   });
 
@@ -151,11 +168,16 @@ describe("sync-ide-settings", () => {
       join(dir, "options", "project.default.xml"),
       correctProjectOptions().replaceAll(`value="${SCHEME_NAME}"`, 'value="Default"'),
     );
+    writeFileSync(
+      join(dir, "options", "code.style.schemes"),
+      correctCodeStyleSchemes().replaceAll(`value="${SCHEME_NAME}"`, 'value="Default"'),
+    );
     writeFileSync(join(dir, "options", "editor.xml"), correctEditor().replaceAll(`="${SCHEME_NAME}"`, '="Default"'));
     writeFileSync(join(dir, "codestyles", "codeStyleConfig.xml"), "<state />");
     const result = run(["--jetbrains-root", base]);
     assert.equal(result.status, 0);
     assert.equal(readFileSync(join(dir, "options", "project.default.xml"), "utf8"), correctProjectOptions());
+    assert.equal(readFileSync(join(dir, "options", "code.style.schemes"), "utf8"), correctCodeStyleSchemes());
     assert.equal(readFileSync(join(dir, "options", "editor.xml"), "utf8"), correctEditor());
     assert.equal(existsSync(join(dir, PHANTOM_FILE)), false);
   });

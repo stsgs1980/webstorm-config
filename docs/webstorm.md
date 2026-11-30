@@ -381,12 +381,20 @@ scope `generated_changelog`, который глушит проверки в с�
 %APPDATA%\JetBrains\WebStorm<версия>\options\project.default.xml
   PREFERRED_SCHEME = webstorm-config-ide
   PROJECT_PROFILE = webstorm-config-ide
+%APPDATA%\JetBrains\WebStorm<версия>\options\code.style.schemes
+  PREFERRED_PROJECT_CODE_STYLE = webstorm-config-ide
 %APPDATA%\JetBrains\WebStorm<версия>\options\editor.xml
   DaemonCodeAnalyzerSettings profile = webstorm-config-ide
 ```
 
 Роли указателей различаются (проба создания проекта 14.11.2026):
 
+- `code.style.schemes` (`PREFERRED_PROJECT_CODE_STYLE`) - машинная схема стиля
+  для новых проектов. Документация JetBrains явно называет только
+  `Settings for New Projects` и каталог `codestyles/`; имя опции найдено в
+  классах установленной IDE (`CodeStyleSettingsManager`). Оставление `Default`
+  здесь отключает `PREFERRED_SCHEME` из `project.default.xml`, поэтому гейт
+  проверяет оба указателя.
 - `editor.xml` - машинный профиль инспекций по умолчанию; действует на все
   проекты без собственного профиля, включая новые.
 - `project.default.xml` - шаблон настроек для новых проектов; ESLint- и
@@ -405,8 +413,10 @@ scope `generated_changelog`, который глушит проверки в с�
   `npm run gen:ide-reference`);
 - глобальные копии совпадают с `generated/ide-reference/` (иначе
   `npm run sync:ide`);
-- каждый указатель по значению равен `webstorm-config-ide`, а фантомный
-  `codestyles/codeStyleConfig.xml` отсутствует;
+- каждый указатель по значению равен `webstorm-config-ide`: два в
+  `project.default.xml`, `PREFERRED_PROJECT_CODE_STYLE` в `code.style.schemes`
+  и профиль в `editor.xml`; фантомный `codestyles/codeStyleConfig.xml`
+  отсутствует;
 - каждый трекаемый файл `.idea/` не изменён против HEAD: список берётся из
   `git ls-files`, а не из ручного перечня. Каталог без `.git` даёт явный
   `[SKIP]`, а нечитаемый `.git` - `[FAIL]`.
