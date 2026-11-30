@@ -57,7 +57,7 @@ React: удалите оба пакета и поправьте `tsconfig.json` 
 
 <!-- check-docs:allow-missing-scripts dev -->
 
-После любого Option выполните обязательные шаги из [After fork](#after-fork-кратко).
+После любого Option выполните обязательные шаги из [After fork](#after-fork).
 
 ### Option 1: GitHub Template (recommended)
 
@@ -110,7 +110,7 @@ npm install
 | **Testing**      | Vitest — `vitest.config.ts`                 |
 | **Security**     | `SECURITY.md` — политика уязвимостей        |
 
-## After fork (кратко)
+## After fork
 
 1. Обновите `package.json`: `name`, `description`, `repository` (URL форка).
 2. `README.template.md` -> `README.md`, заполнить Overview / Features / Architecture
