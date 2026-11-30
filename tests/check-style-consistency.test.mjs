@@ -179,6 +179,24 @@ describe("check-style-consistency", () => {
     }
   });
 
+  it("FORCE_QUOTE_STYlE: false в Project.xml ловится для JS и TS", () => {
+    const root = makeFixture();
+    try {
+      const path = join(root, ".idea", "codeStyles", "Project.xml");
+      const xml = readFileSync(path, "utf8").replaceAll(
+        'name="FORCE_QUOTE_STYlE" value="true"',
+        'name="FORCE_QUOTE_STYlE" value="false"',
+      );
+      writeFileSync(path, xml);
+      const result = run(root);
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, /Project\.xml:JS: FORCE_QUOTE_STYlE = false, expected true/);
+      assert.match(result.stderr, /Project\.xml:TS: FORCE_QUOTE_STYlE = false, expected true/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("зеркало FileLength в профиле инспекций ловится", () => {
     const root = makeFixture();
     try {
@@ -231,19 +249,19 @@ describe("check-style-consistency", () => {
     }
   });
 
-  it("ENFORCE_TRAILING_COMMA: Never ловится для JS и TS", () => {
+  it("ENFORCE_TRAILING_COMMA: Keep ловится для JS и TS", () => {
     const root = makeFixture();
     try {
       const path = join(root, ".idea", "codeStyles", "Project.xml");
       const xml = readFileSync(path, "utf8").replaceAll(
-        'name="ENFORCE_TRAILING_COMMA" value="Always"',
-        'name="ENFORCE_TRAILING_COMMA" value="Never"',
+        'name="ENFORCE_TRAILING_COMMA" value="WhenMultiline"',
+        'name="ENFORCE_TRAILING_COMMA" value="Keep"',
       );
       writeFileSync(path, xml);
       const result = run(root);
       assert.equal(result.status, 1);
-      assert.match(result.stderr, /Project\.xml:JS: ENFORCE_TRAILING_COMMA = Never, expected Always/);
-      assert.match(result.stderr, /Project\.xml:TS: ENFORCE_TRAILING_COMMA = Never, expected Always/);
+      assert.match(result.stderr, /Project\.xml:JS: ENFORCE_TRAILING_COMMA = Keep, expected WhenMultiline/);
+      assert.match(result.stderr, /Project\.xml:TS: ENFORCE_TRAILING_COMMA = Keep, expected WhenMultiline/);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
@@ -263,7 +281,7 @@ describe("check-style-consistency", () => {
       const result = run(root);
       assert.equal(result.status, 1);
       assert.match(result.stderr, /Project\.xml:JS: USE_DOUBLE_QUOTES = <missing>, expected true/);
-      assert.match(result.stderr, /Project\.xml:TS: ENFORCE_TRAILING_COMMA = <missing>, expected Always/);
+      assert.match(result.stderr, /Project\.xml:TS: ENFORCE_TRAILING_COMMA = <missing>, expected WhenMultiline/);
       assert.match(result.stderr, /Project\.xml:HTML: SOFT_MARGINS = <missing>, expected 120/);
     } finally {
       rmSync(root, { recursive: true, force: true });

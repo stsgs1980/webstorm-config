@@ -164,7 +164,10 @@ function checkSchemeAndJsTs(xml: string, failures: StyleFailure[]): void {
   ] as const) {
     for (const [key, expected] of [
       ["USE_DOUBLE_QUOTES", "true"],
-      ["ENFORCE_TRAILING_COMMA", "Always"],
+      // Docs, Code Style. JavaScript, Punctuation: "Use double quotes always"
+      // is this pair; the flag alone only covers newly written code.
+      ["FORCE_QUOTE_STYlE", "true"],
+      ["ENFORCE_TRAILING_COMMA", "WhenMultiline"],
       // Prettier `semi` and `bracketSpacing`; the import-brace option is the
       // IDE side of the same bracket-spacing contract.
       ["FORCE_SEMICOLON_STYLE", "true"],

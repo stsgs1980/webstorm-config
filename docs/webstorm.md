@@ -174,10 +174,11 @@ WebStorm ложно подсвечивает `\p{Extended_Pictographic}` как 
 
 ## 7. Конвенции стиля
 
-- 2 пробела, точка с запятой, двойные кавычки (`USE_DOUBLE_QUOTES` в `.idea/codeStyles/Project.xml`).
+- 2 пробела, точка с запятой, двойные кавычки (`USE_DOUBLE_QUOTES` + `FORCE_QUOTE_STYlE`
+  в `.idea/codeStyles/Project.xml`; пара означает «Use double quotes always»).
 - `const`/`let` по умолчанию; `var` запрещён.
 - JSDoc для публичного API; `@param`/`@returns` — опциональны в TS-файлах, обязательны в JS-файлах.
-- Trailing commas (`Always`) в объектах и массивах.
+- Trailing commas (`WhenMultiline`, подпись в IDE «Add when multiline») в объектах и массивах.
 - Максимальная длина строки — 120 символов (`.prettierrc`, `.editorconfig`).
 
 ## 8. Анализ кода при коммите (рекомендуется)
