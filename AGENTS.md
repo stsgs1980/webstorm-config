@@ -283,37 +283,40 @@ actually exist there.
 
 ## 12. Known limits (not automated)
 
-Claims the audits marked as unverifiable in this environment, per invariant I6.
-The maintainer owns every item on this list, so a green CI cannot be read as
-"verified". These stay hypotheses until someone checks them in the named
-environment.
+Claims marked `[ENV-LOCKED]` are not verified by repo/CI gates in this
+environment, per invariant I6. The maintainer owns them: a green CI does not
+prove them. Items below record what was verified locally (Windows, WebStorm
+2026.3, 2026-12-01) and what remains a hypothesis.
 
-- WebStorm behavior on a real machine: on-save tools, inspections, live
-  templates by Tab, File templates, import paths, the pointer roles of
-  `options/project.default.xml` and `options/editor.xml`, the
-  `generated_changelog` scope in the IDE, project-overwrite cases.
-  `[ENV-LOCKED]`
+- WebStorm behavior on a real machine. **Verified locally:** Prettier on-save
+  after fix (`myRunOnSaveForFiles`, GUI `Ctrl+S` `[OK]`), ESLint/inspections and
+  `optimize_imports`/`reformat_file` via IDE MCP `[OK]`, live template `rafce`+Tab
+  in GUI `[OK]`, file templates `React Component`/`Vitest Test.test`/`Astro Page`
+  expand in Project scheme `[OK]`, `generated_changelog` scope present in IDE with
+  `file:CHANGELOG.md` `[OK]`, no `.idea`/pointer drift after opening another
+  project and returning (`check:ide-state` no new drift) `[OK]`. **Still
+  `[ENV-LOCKED]`:** import paths in IDE, pointer roles during real project-overwrite
+  cases, and cross-machine/other-IDE-version behavior.
 - Priority of `.editorconfig` over the IDE code style scheme
-  (`docs/webstorm.md` section 6 says the keys act on top of the scheme): both
-  agree today, so a wrong precedence stays invisible; not probed on a real
-  machine. `[ENV-LOCKED]`
+  (`docs/webstorm.md` section 6): nested `.editorconfig` with `indent_style=tab`
+  produced tab indentation on IDE reformat `[OK]` on this machine. **Still
+  `[ENV-LOCKED]`:** cross-machine confirmation.
 - Machine paths and files under `%APPDATA%\JetBrains\WebStorm<version>\`
-  (scheme copies, pointers, the phantom `codestyles/codeStyleConfig.xml`):
-  covered by `check:ide-state` and fixture tests, not observed on a second
-  machine. `[ENV-LOCKED]`
-- `check:ide-state` machine part: the repository part is gated in CI, the
-  machine part runs locally only (pre-push). `[ENV-LOCKED]`
-- JetBrains tickets (IJPL-101766, IJPL-37162, WEB-79586, IJPL-258594) and
-  their statuses. `[ENV-LOCKED]`
-- GitHub settings outside the clone: secret scanning, push protection,
-  Private Vulnerability Reporting, the 7-day response clock (`SECURITY.md`).
-  `[ENV-LOCKED]`
-- Branch protection on `main` (no PR requirement, no approvals, no force-push,
-  no deletion): configured in the GitHub UI and invisible in the clone, so a
-  green CI does not prove it is enabled. `[ENV-LOCKED]`
-- Hooks and scripts under Windows: local runs on this Windows machine were
-  reproduced 19.11.2026 (pre-commit, pre-push, typecheck, tests, gates);
-  the `windows` CI job is green. `[ENV-LOCKED]`
-- File templates (`.idea/fileTemplates/`): `check:templates` rejects
-  live-template syntax (`$NAME$` instead of `${NAME}`); how the IDE expands a
-  template is verified manually only. `[ENV-LOCKED]`
+  (scheme copies, pointers, phantom `codestyles/codeStyleConfig.xml`): covered by
+  `check:ide-state` and fixture tests; machine state verified `[OK]` on this
+  machine. **Still `[ENV-LOCKED]`:** not observed on a second machine.
+- `check:ide-state` machine part: repository part gated in CI; machine part runs
+  locally only (pre-push) and was green on this machine `[OK]`. **Still
+  `[ENV-LOCKED]`:** machine part not run in CI by design.
+- JetBrains tickets (IJPL-101766, IJPL-37162, WEB-79586, IJPL-258594): statuses
+  checked via YouTrack API on 2026-12-01 (Open, Shelved, Fixed, Fixed). **Still
+  `[ENV-LOCKED]`:** statuses may change upstream.
+- GitHub settings outside the clone. **Verified:** secret scanning and push
+  protection enabled (API) `[OK]`; PVR Enabled in Security overview UI `[OK]`;
+  branch protection observed via API (`allow_force_pushes=false`,
+  `allow_deletions=false`, `enforce_admins=true`) `[OK]`. **Still `[ENV-LOCKED]`:**
+  7-day response clock is a policy statement in `SECURITY.md`, not an observable
+  guarantee.
+- Hooks and scripts under Windows: reproduced locally on 2026-12-01 (full local
+  gates, 29 files / 298 tests) `[OK]`; `windows` CI job green `[OK]`. **Still
+  `[ENV-LOCKED]`:** other Windows environments/profiles not verified.
