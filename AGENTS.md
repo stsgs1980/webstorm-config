@@ -320,3 +320,17 @@ prove them. Items below record what was verified locally (Windows, WebStorm
 - Hooks and scripts under Windows: reproduced locally on 2026-12-01 (full local
   gates, 29 files / 298 tests) `[OK]`; `windows` CI job green `[OK]`. **Still
   `[ENV-LOCKED]`:** other Windows environments/profiles not verified.
+
+## 13. Shell (Windows / PowerShell)
+
+Commands run in `pwsh` on Windows. Write commands accordingly:
+
+- **URL query params:** encode values with `[uri]::EscapeDataString(...)`. Do not
+  interpolate raw `() , : / ? & =` into query strings; PowerShell quoting and
+  URL parsing will mangle them.
+- **Here-strings / commit messages:** use PowerShell here-strings `@'...'@` or a
+  temp file + `git commit -F`. Do not use bash heredoc syntax (`$(cat <<'EOF')`).
+- **Complex HTTP requests:** prefer `curl.exe` with explicit quoting, or
+  `Invoke-RestMethod` with properly encoded URLs/params.
+- **Quoting:** prefer single quotes for literal strings; use double quotes only
+  when interpolation is intended. Check `$variable` expansion inside double quotes.
