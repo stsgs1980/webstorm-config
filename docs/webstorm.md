@@ -121,16 +121,17 @@ Projects | Editor | Code Style`) задаёт только указатели и
 Путь: `Settings -> Languages & Frameworks -> JavaScript -> Prettier`
 
 - Prettier package: `{project}/node_modules/prettier`
-- Run on save уже включён проектом (`.idea/prettier.xml`: `myRunOnSave=true`);
-  проверьте после открытия проекта, что галочка активна, и не включайте второй
-  механизм (Save Actions, §13).
+- Run on save уже включён проектом (`.idea/prettier.xml`: `myRunOnSave=true`,
+  `myRunOnSaveForFiles` с тем же списком расширений); проверьте после открытия
+  проекта, что галочка активна, и не включайте второй механизм (Save Actions, §13).
 
 Использует `.prettierrc` и плагины из `devDependencies`.
 
-Список расширений задан дважды: `myFilesPattern` в `.idea/prettier.xml` (IDE) и
-Prettier-глоб в `package.json` (`lint-staged`). Оперативный список - `package.json`:
-pre-commit форматирует по нему, а IDE-паттерн должен оставаться его надмножеством.
-`docs/getting-started.md` расширяет базовый глоб под добавляемый стек.
+Список расширений задан дважды: `myRunOnSaveForFiles`/`myFilesPattern` в
+`.idea/prettier.xml` (IDE) и Prettier-глоб в `package.json` (`lint-staged`).
+Оперативный список - `package.json`: pre-commit форматирует по нему, а IDE-паттерн
+должен оставаться его надмножеством. `docs/getting-started.md` расширяет базовый глоб
+под добавляемый стек.
 
 ## 3. ESLint
 
