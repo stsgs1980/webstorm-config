@@ -108,7 +108,8 @@
     },
     "eslint-plugin-jsx-a11y": {
       "eslint": "^10.16.0"
-    }
+    },
+    "cross-spawn": "^7.1.0"
   },
   "version": "1.0.0"
 }
