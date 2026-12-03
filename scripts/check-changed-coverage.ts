@@ -8,11 +8,11 @@
  * Usage:
  *   node scripts/check-changed-coverage.ts [--base <ref>] [--summary <file>]
  *
- * Base: `--base`, then COVERAGE_BASE_SHA (CI), then merge-base with origin/main.
+ * Base: `--base`, then COVERAGE_BASE_SHA (CI), then merge-base with origin/main or local main.
  * `--summary` evaluates an existing report without running Vitest (local re-run).
  */
 
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync, rmSync } from "node:fs";
 import { isAbsolute, join } from "node:path";
 import process from "node:process";
@@ -92,7 +92,8 @@ const canonicalPath = (path: string): string => {
 
 /**
  * Resolve the base commit: explicit flag, CI environment, then the default
- * branch. A zeroed CI placeholder falls through to the local branch.
+ * branch. A zeroed CI placeholder falls through to the local branch. An absent
+ * candidate ref is skipped quietly; the final failure names the fix.
  * @param explicit - value of `--base`, when given
  * @returns base ref to compare against
  */
@@ -107,11 +108,11 @@ const resolveBase = (explicit: string | undefined): string => {
   }
 
   for (const candidate of ["origin/main", "main"]) {
-    try {
-      return git(["merge-base", "HEAD", candidate]);
-    } catch {
-      // Try the next candidate; the final message names the fix.
+    const probe = spawnSync("git", ["merge-base", "HEAD", candidate], { cwd: root, encoding: "utf8" });
+    if (probe.status === 0) {
+      return probe.stdout.trim();
     }
+    // The ref is absent or unreachable; try the next candidate.
   }
 
   return fail("[FAIL] Cannot resolve the coverage base; pass --base <ref> or set COVERAGE_BASE_SHA.");

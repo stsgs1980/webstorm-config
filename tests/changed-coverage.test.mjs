@@ -1,6 +1,6 @@
 // noinspection ES6UnusedImports,JSUnresolvedVariable,JSUnresolvedFunction,NpmUsedModulesInstalled
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -171,12 +171,12 @@ const writeSummary = (dir, entries) => {
  * @returns {{ status: number, stdout: string, stderr: string }} run result
  */
 const run = (dir, args) => {
-  try {
-    const stdout = execFileSync(process.execPath, [SCRIPT, ...args], { cwd: dir, env: gitEnv(), encoding: "utf8" });
-    return { status: 0, stdout, stderr: "" };
-  } catch (error) {
-    return { status: error.status ?? 1, stdout: error.stdout ?? "", stderr: error.stderr ?? "" };
-  }
+  const result = spawnSync(process.execPath, [SCRIPT, ...args], {
+    cwd: dir,
+    env: gitEnv(),
+    encoding: "utf8",
+  });
+  return { status: result.status ?? 1, stdout: result.stdout ?? "", stderr: result.stderr ?? "" };
 };
 
 /**
@@ -245,5 +245,16 @@ describe("check-changed-coverage", () => {
     });
     assert.equal(result.status, 1);
     assert.match(result.stderr, /no 'total' entry/);
+  });
+
+  it("фолбэк на локальную main не печатает git fatal", () => {
+    const result = runFixture({ "eslint-rules/rule.js": "export const x = 1;\n" }, (dir) => {
+      git(dir, ["branch", "main", "HEAD~1"]);
+      writeSummary(dir, { "eslint-rules/rule.js": 100 });
+      return run(dir, ["--summary", "summary.json"]);
+    });
+    assert.equal(result.status, 0, result.stderr);
+    assert.doesNotMatch(result.stderr, /fatal/);
+    assert.match(result.stdout, /\[OK\] eslint-rules\/rule\.js: 100% lines\./);
   });
 });

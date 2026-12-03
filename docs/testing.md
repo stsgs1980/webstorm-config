@@ -165,15 +165,17 @@ CSS-классам. В CI e2e идёт отдельной джобой с уст
 `scripts/check-changed-coverage.ts`:
 
 1. разрешает базу: `--base`, затем `COVERAGE_BASE_SHA` (PR base sha или
-   `github.event.before`), затем merge-base с `origin/main`;
+   `github.event.before`), затем merge-base с `origin/main`, а при его
+   отсутствии — с локальной `main`;
 2. оставляет изменённые `*.{ts,tsx,js,...}` в измеряемых корнях, кроме `*.d.ts`
    и `*.test.*` / `*.spec.*`;
 3. запускает `vitest related <files> --coverage --coverage.reporter=json-summary`;
 4. падает, если у изменённого файла нет данных покрытия (нет связанного теста)
    или меньше 80% строк.
 
-Локально: `npm run check:coverage` (нужен `origin/main`; `--base <ref>` меняет
-базу). `--summary <file>` сверяет готовый `coverage/coverage-summary.json`, не
+Локально: `npm run check:coverage` (нужен `origin/main` или локальная `main`;
+`--base <ref>` меняет базу). `--summary <file>` сверяет готовый
+`coverage/coverage-summary.json`, не
 запуская Vitest.
 
 Шаблон меряет `eslint-rules/`, `eslint-parsers/`, `eslint-processors/` и
