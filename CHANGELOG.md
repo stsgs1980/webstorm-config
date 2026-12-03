@@ -6,6 +6,7 @@
 
 - address remaining inspection findings ([471982b](https://github.com/stsgs1980/webstorm-config/commit/471982b4671829de66cf299d42c71c179a7d89a5))
 - **changelog:** clean the temp context file on every exit ([4e85255](https://github.com/stsgs1980/webstorm-config/commit/4e8525547732a1ddc2b69169d8e6a0967bfebe06))
+- **coverage:** silence git fatal when base falls back to main ([7f06306](https://github.com/stsgs1980/webstorm-config/commit/7f063068c14b5b3bda1841eb2fd2457cef76a8df))
 - **ide:** add myRunOnSaveForFiles for Prettier on-save ([fc40e6b](https://github.com/stsgs1980/webstorm-config/commit/fc40e6b71d60eeb57d537f9f2d4648fe35edc366))
 - **ide:** add new-project style pointer to SchemePointer union ([39d4200](https://github.com/stsgs1980/webstorm-config/commit/39d4200f270977979fb7550580de09b76ad87b34))
 - **ide:** align trailing comma and quote options with IDE 2026.3 ([8ffa515](https://github.com/stsgs1980/webstorm-config/commit/8ffa515e2755acc535b0c0761a6b653b74151c1f))
