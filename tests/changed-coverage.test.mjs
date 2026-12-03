@@ -137,7 +137,8 @@ const write = (dir, file, content) => {
  */
 const makeRepo = (files) => {
   const dir = mkdtempSync(join(tmpdir(), "wsc-coverage-"));
-  git(dir, ["init", "-q"]);
+  // Pin the initial branch: fixture refs must not depend on init.defaultBranch.
+  git(dir, ["init", "-q", "-b", "master"]);
   git(dir, ["config", "core.autocrlf", "false"]);
   write(dir, "README.md", "# base\n");
   git(dir, ["add", "-A"]);
@@ -247,14 +248,28 @@ describe("check-changed-coverage", () => {
     assert.match(result.stderr, /no 'total' entry/);
   });
 
-  it("фолбэк на локальную main не печатает git fatal", () => {
-    const result = runFixture({ "eslint-rules/rule.js": "export const x = 1;\n" }, (dir) => {
-      git(dir, ["branch", "main", "HEAD~1"]);
-      writeSummary(dir, { "eslint-rules/rule.js": 100 });
-      return run(dir, ["--summary", "summary.json"]);
-    });
-    assert.equal(result.status, 0, result.stderr);
-    assert.doesNotMatch(result.stderr, /fatal/);
-    assert.match(result.stdout, /\[OK\] eslint-rules\/rule\.js: 100% lines\./);
+  it("фолбэк на локальную main не печатает git fatal при init.defaultBranch=main", () => {
+    const configDir = mkdtempSync(join(tmpdir(), "wsc-gitconfig-"));
+    const configPath = join(configDir, "gitconfig");
+    const previous = process.env.GIT_CONFIG_GLOBAL;
+    writeFileSync(configPath, "[init]\n\tdefaultBranch = main\n");
+    try {
+      process.env.GIT_CONFIG_GLOBAL = configPath;
+      const result = runFixture({ "eslint-rules/rule.js": "export const x = 1;\n" }, (dir) => {
+        git(dir, ["branch", "main", "HEAD~1"]);
+        writeSummary(dir, { "eslint-rules/rule.js": 100 });
+        return run(dir, ["--summary", "summary.json"]);
+      });
+      assert.equal(result.status, 0, result.stderr);
+      assert.doesNotMatch(result.stderr, /fatal/);
+      assert.match(result.stdout, /\[OK\] eslint-rules\/rule\.js: 100% lines\./);
+    } finally {
+      if (previous === undefined) {
+        delete process.env.GIT_CONFIG_GLOBAL;
+      } else {
+        process.env.GIT_CONFIG_GLOBAL = previous;
+      }
+      rmSync(configDir, { recursive: true, force: true });
+    }
   });
 });
