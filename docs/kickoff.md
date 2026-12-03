@@ -34,9 +34,9 @@ WebStorm он вставляется руками.
    у проекта будет UI с пользовательскими сценариями, предложи на Step 4
    добавить e2e (`@playwright/test` или `cypress`).
 4. После каждого шага сделай коммит в формате Conventional Commits.
-5. На Step 5 пройди гейты до зелёного: npm run lint, npm run typecheck,
-   npm run lint:css, npm run lint:md, npm run format:check, npm test,
-   npm run check:file-length, npm run check:docs.
+5. На Step 5 открой таблицу в `docs/getting-started.md` и прогони все
+   перечисленные там проверки до зелёного; это единственный список гейтов,
+   копий в шаблоне нет.
 6. После настройки удали `docs/kickoff.md`: в новом проекте он не нужен.
 ```
 
