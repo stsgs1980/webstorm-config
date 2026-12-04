@@ -291,6 +291,17 @@ WebStorm хранит профили инспекций на двух уровн
 в `.gitignore`. Это отличается от рекомендации JetBrains (коммитить все XML, кроме
 `workspace.xml`) — так надёжнее для форков.
 
+Библиотека `Node.js Core` — сознательно локальная настройка: `.idea/jsLibraryMappings.xml`
+не входит в белый список, поэтому в git не попадает. Включите её на машине в
+`Settings -> Languages & Frameworks -> JavaScript Runtime` галочкой **Помощь при кодировании
+для Node.js** при выбранном интерпретаторе Node.js; WebStorm создаст библиотеку с записью
+`<includedPredefinedLibrary name="Node.js Core" />`. При этом IDE исключает предопределённую
+библиотеку `HTML` (`<excludedPredefinedLibrary name="HTML" />`), поэтому универсальному
+шаблону не нужно выключать DOM-подсказки во всех форках: включайте галочку только в проектах
+с Node.js-скриптами. Проверка: в `Settings -> Languages & Frameworks -> JavaScript ->
+Libraries` появляется `Node.js Core` с галочкой **Enabled**. Библиотека привязана к версии
+Node.js — после смены интерпретатора поставьте галочку заново.
+
 ## 11. File Watchers (ручная настройка, 5 минут)
 
 Определения вотчеров хранятся в `.idea/watcherTasks.xml` (проектная настройка; файл
