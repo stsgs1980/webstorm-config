@@ -16,6 +16,10 @@
 - resolve inspection findings in JSDoc and test helpers ([def4d3a](https://github.com/stsgs1980/webstorm-config/commit/def4d3ae81f25840623b44d4b76a798167f5382d))
 - use os.platform instead of deprecated process.platform ([0681537](https://github.com/stsgs1980/webstorm-config/commit/068153756f23ce4399a42792994fd2d875aa1fc0))
 
+### Features
+
+- **security:** audit full dependency tree with exception gate ([b435184](https://github.com/stsgs1980/webstorm-config/commit/b4351847dd7e2b0b2229b18e5a868abf7a467667))
+
 ### Reverts
 
 - **ide:** drop unverified dictionary additions ([f30537f](https://github.com/stsgs1980/webstorm-config/commit/f30537f14a2817113977420e91bfaf594dedd8b0))
