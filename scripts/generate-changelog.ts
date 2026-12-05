@@ -215,6 +215,6 @@ if (updated === previous) {
   process.stdout.write("CHANGELOG.md is up to date.\n");
 } else {
   process.stdout.write(
-    `\nCHANGELOG.md updated. Commit it:\n  git add CHANGELOG.md && git commit -m "docs: update changelog"\n`,
+    `\nCHANGELOG.md updated. Commit it:\n  git add CHANGELOG.md && git commit -m "docs(changelog): update changelog"\n`,
   );
 }
