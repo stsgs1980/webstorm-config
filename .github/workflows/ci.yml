@@ -71,9 +71,9 @@ jobs:
       - run: npm run check:ide-state
       - run: npm run lint:css
       - run: npm run lint:md
-      # Production dependencies only: dev-only advisories are accepted with a
-      # documented mitigation in SECURITY.md, they do not ship to users.
-      - run: npm audit --omit=dev --audit-level=high
+      # Full dependency tree, including dev tooling. High/critical advisories
+      # block CI unless audit-exceptions.json has a valid, unexpired entry.
+      - run: npm run check:audit
       - run: npm run format:check
 
   floor:
@@ -153,7 +153,7 @@ jobs:
       - run: npm run check:workspace-zones
       - run: npm run check:ide-state
       - run: npm test
-      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run check:audit
 
   changelog:
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'

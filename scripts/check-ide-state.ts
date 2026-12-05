@@ -181,7 +181,8 @@ const checkProjectFiles = (): { failures: IdeStateFailure[]; trackedCount: numbe
       .filter((line) => line.trim() !== "");
     changed = git(["status", "--porcelain", "--untracked-files=no", "--", ".idea"]);
   } catch (error) {
-    const stderr = (error as { stderr?: string | Buffer }).stderr?.toString().trim();
+    const raw = typeof error === "object" && error !== null && "stderr" in error ? error.stderr : undefined;
+    const stderr = typeof raw === "string" || Buffer.isBuffer(raw) ? raw.toString().trim() : undefined;
     const detail = stderr === undefined || stderr === "" ? String(error) : stderr.split("\n")[0];
     return {
       failures: [

@@ -162,7 +162,7 @@ the signal.
   whole-tree `lint`, `lint:css`, `lint:md` and `format:check`,
   `lint:prettier-conflicts`, `lint:metrics` (advisory), `check:docs`,
   `check:templates`, `check:style-consistency`, `check:workspace-zones`,
-  `check:coverage`, `npm audit --omit=dev`, the CHANGELOG freshness gate and
+  `check:coverage`, `check:audit`, the CHANGELOG freshness gate and
   commitlint on pushed commits. Per-rule channels: `docs/webstorm.md`
   section "Согласованность IDE и CI".
 - Commit messages are linted locally (`commit-msg`) and in CI on branch pushes and
@@ -228,8 +228,11 @@ the signal.
 
 - Secrets never enter the repository, logs, error messages, or tests. `.env.example`
   lists keys with placeholder values only.
-- `npm audit --omit=dev --audit-level=high` runs in CI. A high or critical advisory
-  fails the build unless documented in `SECURITY.md` with a mitigation plan.
+- `npm run check:audit` audits the full dependency tree in CI, including dev
+  dependencies. High and critical advisories fail the build. A temporary exception
+  must live in `audit-exceptions.json` with `id`, `expires`, `owner`, `reason` and
+  `impact`; a prose entry in `SECURITY.md` alone never suppresses an advisory.
+  Expired and stale exceptions fail the gate.
 - New dependencies require a reason in the commit body or the PR description: what
   it replaces, bundle cost, maintenance status. Prefer the platform and existing
   dependencies.
@@ -271,6 +274,10 @@ actually exist there.
   file, and every tracked `.idea` file unchanged against HEAD (`git ls-files`
   supplies the set). Machine scheme names carry the `*-ide` suffix
   (`webstorm-config-ide`).
+- `npm run check:audit` - full-tree npm audit gate (`scripts/check-audit.ts`) with
+  a tracked exception list (`audit-exceptions.json`) whose entries carry an
+  advisory id, owner, reason, impact and expiry date. Tests inject a report via
+  `--report` instead of calling the registry; expired or stale entries fail.
 - `npm run check:coverage` - 80% lines on changed files in the `coverage` CI
   job; the measured scope and threshold live in `scripts/lib/coverage-scope.ts`.
 - Live templates live in `.idea/liveTemplates/`.

@@ -143,6 +143,7 @@ src/
 | `npm run lint:metrics`            | lint, windows                  | Advisory-метрики, warning не роняет сборку                         |
 | `npm run typecheck`               | lint, floor, windows, pre-push | TypeScript (`tsc --noEmit`)                                        |
 | `npm test`                        | floor, test, windows, pre-push | Vitest (пустой набор - ошибка)                                     |
+| `npm run check:audit`             | lint, windows                  | Полный аудит дерева; high/critical блокируют, исключения с сроком  |
 | `npm run check:coverage`          | coverage                       | 80% строк на изменённых файлах                                     |
 | `npm run check:file-length`       | lint, floor, windows           | Anti-monolith: лимит длины файла                                   |
 | `npm run check:docs`              | lint, floor, windows           | Доки против конфигов                                               |
@@ -159,7 +160,9 @@ src/
 `changelog`: `npm run changelog` лишь пересобирает файл и завершается с кодом 0, даже
 если файл изменился.
 
-Дополнительно в `lint` и `windows` выполняется `npm audit --omit=dev --audit-level=high`.
+В `lint` и `windows` выполняется `npm run check:audit`: полный аудит дерева, включая
+dev-зависимости. High/critical блокируют сборку; временное исключение добавляется в
+`audit-exceptions.json` с датой окончания, ответственным и обоснованием.
 Anti-monolith (`check:file-length`) смотрит `git ls-files`: файлы вне индекса не
 проверяются. В CI это не имеет значения: там проверяются все tracked-файлы.
 
